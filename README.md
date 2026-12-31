@@ -1,16 +1,17 @@
 # netCDF for graduate students: companion scripts and data
 
-These are the companion scripts and data files for my six part OceanBytes series on netCDF, written for graduate students in oceanography and related fields. Each part has a Python script, which uses the netCDF4 package, and an R script, which uses ncdf4, so you can compare the two languages line by line.
+These are the companion scripts and data files for my OceanBytes series on netCDF (seven parts plus an exercises post), written for graduate students in oceanography and related fields. Each part has a Python script, which uses the netCDF4 package, and an R script, which uses ncdf4, so you can compare the two languages line by line.
 
 ## Folder layout
 
     netcdf_for_graduate_students/
       README.md
-      scripts/    the companion scripts, the download script, and run_all.sh
-      data/       the four data files used in the posts
+      scripts/    the companion scripts, the download scripts, and run_all.sh
+      exercises/  Python and R solutions to the 14 exercises
+      data/       the four original data files and seven daily OISST files
       output/     files written by the scripts, including groups_demo.nc
 
-Keep this layout. Start R or Python in the scripts folder. The examples look for the data in ../data, which means "go up one folder, then into data", and they write files to ../output.
+Keep this layout. Start R or Python in the scripts folder, or in the exercises folder for the exercise solutions. The examples look for the data in ../data, which means "go up one folder, then into data", and they write files to ../output.
 
 ## Install
 
@@ -27,7 +28,17 @@ To run every main script and compare the Python and R output:
 
     sh run_all.sh
 
-run_all.sh uses python3 if it is on your path. The download script and run_all.sh are shell scripts. On Windows, run them from Git Bash.
+To run Part 7, from the scripts folder:
+
+    python part7_combining_files_python.py
+    Rscript part7_combining_files_r.R
+
+To run the exercise solutions, from the exercises folder:
+
+    python exercises_python.py
+    Rscript exercises_r.R
+
+run_all.sh runs Parts 1 to 7 and then the exercise solutions. It uses python3 if it is on your path. The download script and run_all.sh are shell scripts. On Windows, run them from Git Bash.
 
 Run part2_data_model_python.py before part2_data_model_r.R if output/groups_demo.nc is missing. The package includes that file, and the Python script writes it again.
 
@@ -35,7 +46,7 @@ The Part 2 R example in the post reads ../output/groups_demo.nc. That file is in
 
 ## Data files
 
-The four data files are included in data/. To download fresh copies, run sh download_data.sh from the scripts folder. It saves each file under the name the scripts expect. The direct addresses are:
+All data files are included in data/. The four files below are used in Parts 1 to 6. To download fresh copies, run sh download_data.sh from the scripts folder. It saves each file under the name the scripts expect. The direct addresses are:
 
 1. Blue Hen profile, IOOS Glider DAC:
    https://gliders.ioos.us/erddap/tabledap/ud_134-20111221T2030-delayed.nc?time,depth,temperature,salinity,salinity_qartod_summary_flag&profile_id=1324502805
@@ -49,6 +60,18 @@ The four data files are included in data/. To download fresh copies, run sh down
 4. Argo float 1902311, cycle 113, delayed mode:
    https://data-argo.ifremer.fr/dac/aoml/1902311/profiles/D1902311_113.nc
    Save as argo_D1902311_113.nc.
+
+Part 7 and the Part 7 exercises also use seven daily NOAA OISST Version 2.1 files for 1 to 7 June 2026. These are included under their original names:
+
+- data/oisst-avhrr-v02r01.20260601.nc
+- data/oisst-avhrr-v02r01.20260602.nc
+- data/oisst-avhrr-v02r01.20260603.nc
+- data/oisst-avhrr-v02r01.20260604.nc
+- data/oisst-avhrr-v02r01.20260605.nc
+- data/oisst-avhrr-v02r01.20260606.nc
+- data/oisst-avhrr-v02r01.20260607.nc
+
+To download fresh copies of that week, run sh download_week.sh from the scripts folder. It uses the same NCEI address as the 1 June file above, changing only the date. The file data/oisst-avhrr-v02r01.20260601.nc is identical to the original data/oisst_20260601.nc, which stays in place for the earlier parts.
 
 The IOOS files record the download time in their history attribute, so a new download can differ in that attribute while the data values stay the same.
 
@@ -64,8 +87,11 @@ The IOOS files record the download time in their history attribute, so a new dow
 | part4_plots_python.py, part4_plots_r.R | Draws the Blue Hen salinity profile and a map of the OISST subset, and saves them as PNG files in ../output. |
 | part5_grids_and_dsg_python.py, part5_grids_and_dsg_r.R | Computes unweighted and cosine weighted OISST means, splits the Blue Hen deployment into profiles, and reads the two Argo profiles. |
 | part6_writing_remote_python.py, part6_writing_remote_r.R | Writes documented subsets, compares file sizes, downloads one Blue Hen profile from the IOOS Glider DAC ERDDAP, and reads the deployment in blocks. |
+| download_week.sh | Downloads the seven daily OISST files for 1 to 7 June 2026 into ../data. |
+| part7_combining_files_python.py, part7_combining_files_r.R | Checks and combines the seven daily OISST files, computes daily and weekly means, and writes a combined file. |
+| exercises/exercises_python.py, exercises/exercises_r.R (relative to the repository root) | Solutions to the 14 exercises, two for each of the seven parts. |
 | optional_xarray_tidync_python.py, optional_xarray_tidync_r.R | The same OISST subset with xarray and tidync. |
-| run_all.sh | Runs the twelve main scripts, saves their output in ../output, and compares Python with R. |
+| run_all.sh | Runs the fourteen main scripts for Parts 1 to 7 and the two exercise scripts, saves their output in ../output, and compares Python with R. |
 
 ## Data sources and acknowledgments
 
